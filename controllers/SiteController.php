@@ -137,6 +137,23 @@ class SiteController extends Controller
         'message' => $message,
     ]);
 }
+
+    /**
+     * Action de test pour l'étape 2.
+     * Affiche les informations de l'internaute "Fourmi", ses voyages et réservations.
+     * Pour faciliter les tests.
+     *
+     * @return string
+     */
+    public function actionTestStep2()
+    {
+        // Récupération de l'internaute "Fourmi" via la méthode statique créée
+        $user = \app\models\Internaute::getUserByIdentifiant('Loup');
+
+        return $this->render('test-step2', [
+            'user' => $user,
+        ]);
+    }
 }
 
 

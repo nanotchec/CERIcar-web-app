@@ -1,8 +1,8 @@
 <?php
 return [
     'class' => 'yii\db\Connection',
-    'dsn' => 'pgsql:host=pedago.univ-avignon.fr;port=5432;dbname=postgres',
+    'dsn' => 'pgsql:host=localhost;port=5432;dbname=etd',
     'username' => 'uapv2402927',
-    'password' => 'TON_MOT_DE_PASSE_REÇU_PAR_MAIL',
+    'password' => 'X5TARc',
     'charset' => 'utf8',
 ];
