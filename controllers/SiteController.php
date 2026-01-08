@@ -141,7 +141,6 @@ class SiteController extends Controller
     /**
      * Action de test pour l'étape 2.
      * Affiche les informations de l'internaute "Fourmi", ses voyages et réservations.
-     * Pour faciliter les tests.
      *
      * @return string
      */

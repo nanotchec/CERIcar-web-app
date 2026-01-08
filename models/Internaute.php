@@ -3,13 +3,82 @@
 namespace app\models;
 
 use yii\db\ActiveRecord;
+use yii\web\IdentityInterface;
 
 /**
  * Modèle représentant un utilisateur de l'application (Internaute)
  * Mappe la table 'fredouil.internaute'
  */
-class Internaute extends ActiveRecord
+class Internaute extends ActiveRecord implements IdentityInterface
 {
+    /**
+     * Trouve une identite par son ID.
+     *
+     * @param string|int $id ID recherche
+     * @return IdentityInterface|null identite correspondante ou null
+     */
+    public static function findIdentity($id)
+    {
+        return static::findOne($id);
+    }
+
+    /**
+     * Trouve une identite par jeton (non utilise ici).
+     *
+     * @param string $token jeton recherche
+     * @return IdentityInterface|null identite correspondante ou null
+     */
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        return null;
+    }
+
+    /**
+     * Trouve un utilisateur par pseudo.
+     *
+     * @param string $username
+     * @return static|null
+     */
+    public static function findByUsername($username)
+    {
+        return static::findOne(['pseudo' => $username]);
+    }
+
+    /**
+     * @return int|string ID utilisateur courant
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return string|null cle d'authentification (non utilisee ici)
+     */
+    public function getAuthKey()
+    {
+        return null;
+    }
+
+    /**
+     * @param string $authKey
+     * @return bool vrai si la cle est valide
+     */
+    public function validateAuthKey($authKey)
+    {
+        return false;
+    }
+
+    /**
+     * Verifie le mot de passe.
+     *
+     * @param string $password mot de passe a verifier
+     * @return bool vrai si le mot de passe correspond
+     */
+    public function validatePassword($password)
+    {
+        return sha1($password) === $this->pass;
+    }
     /**
      * Nom de la table
      */

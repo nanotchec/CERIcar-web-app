@@ -1,0 +1,14 @@
+# Identifiants de test (fredouil.internaute)
+# Mot de passe en clair a utiliser : test
+# Hash en base (SHA1) : a94a8fe5ccb19ba61c4c0873d391e987982fbbd3
+
+Fourmi : test
+Loup : test
+Chien : test
+Chat : test
+Belette : test
+Dauphin : test
+Requin : test
+Poisson Chat : test
+Sardine : test
+Ecureuil : test
